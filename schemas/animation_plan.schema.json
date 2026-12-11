@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AnimationPlan",
+  "type": "object",
+  "required": [
+    "metadata",
+    "fps",
+    "total_frames",
+    "scenes",
+    "quality_gate"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object"
+    },
+    "fps": {
+      "type": "integer",
+      "enum": [
+        30
+      ]
+    },
+    "total_frames": {
+      "type": "integer",
+      "minimum": 1800,
+      "maximum": 3600
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "start_frame",
+          "end_frame",
+          "camera_keyframes",
+          "character_actions",
+          "prop_actions",
+          "lighting_cues",
+          "transition"
+        ]
+      }
+    },
+    "quality_gate": {
+      "type": "object",
+      "required": [
+        "passed",
+        "notes"
+      ]
+    }
+  }
+}

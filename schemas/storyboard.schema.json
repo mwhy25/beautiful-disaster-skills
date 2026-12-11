@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Storyboard",
+  "type": "object",
+  "required": [
+    "metadata",
+    "total_duration_sec",
+    "scenes",
+    "quality_gate"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object"
+    },
+    "total_duration_sec": {
+      "type": "number",
+      "minimum": 60,
+      "maximum": 120
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "beat_id",
+          "start_sec",
+          "duration_sec",
+          "narrative_purpose",
+          "shot_description",
+          "opening_composition",
+          "closing_composition",
+          "environment_id",
+          "characters",
+          "props",
+          "transition_in",
+          "transition_out"
+        ]
+      }
+    },
+    "quality_gate": {
+      "type": "object",
+      "required": [
+        "passed",
+        "visually_clear_without_audio",
+        "notes"
+      ]
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ResearchBrief",
+  "type": "object",
+  "required": [
+    "metadata",
+    "topic",
+    "research_brief",
+    "verified_facts",
+    "timeline",
+    "interesting_discoveries",
+    "misconceptions_to_avoid",
+    "sources",
+    "quality_gate"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": [
+        "episode_id",
+        "skill_id",
+        "version",
+        "created_at"
+      ]
+    },
+    "topic": {
+      "type": "string"
+    },
+    "research_brief": {
+      "type": "string"
+    },
+    "verified_facts": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "fact_id",
+          "claim",
+          "confidence",
+          "source_ids"
+        ],
+        "properties": {
+          "fact_id": {
+            "type": "string",
+            "pattern": "^fact_[0-9]+$"
+          },
+          "claim": {
+            "type": "string"
+          },
+          "date_or_metric": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "verified_primary",
+              "verified_secondary",
+              "disputed"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "timestamp_label",
+          "event",
+          "fact_ids"
+        ]
+      }
+    },
+    "interesting_discoveries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "misconceptions_to_avoid": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "myth",
+          "reality",
+          "source_ids"
+        ]
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "title",
+          "author_or_institution",
+          "year",
+          "source_type"
+        ]
+      }
+    },
+    "quality_gate": {
+      "type": "object",
+      "required": [
+        "passed",
+        "unsupported_claims_count",
+        "notes"
+      ]
+    }
+  }
+}

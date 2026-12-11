@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SceneBundle",
+  "type": "object",
+  "required": [
+    "metadata",
+    "engine_config",
+    "entrypoint",
+    "modules",
+    "scenes",
+    "test_results",
+    "quality_gate"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object"
+    },
+    "engine_config": {
+      "type": "object"
+    },
+    "entrypoint": {
+      "type": "string"
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "test_results": {
+      "type": "object"
+    },
+    "quality_gate": {
+      "type": "object",
+      "required": [
+        "passed",
+        "deterministic_hash_match",
+        "notes"
+      ]
+    }
+  }
+}

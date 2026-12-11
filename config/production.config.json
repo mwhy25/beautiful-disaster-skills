@@ -1,0 +1,144 @@
+{
+  "$schema": "../schemas/production_config.schema.json",
+  "system_name": "THE BEAUTIFUL DISASTER",
+  "framework_version": "1.0.0",
+  "video": {
+    "aspect_ratio": "16:9",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_min_sec": 60,
+    "duration_max_sec": 120,
+    "frames_min": 1800,
+    "frames_max": 3600,
+    "codec": "libx264",
+    "pixel_format": "yuv420p",
+    "crf": 18,
+    "preset": "slow",
+    "color_space": "sRGB",
+    "container": "mp4"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate_hz": 48000,
+    "bit_rate": "192k",
+    "channels": 2,
+    "target_integrated_lufs": -14.0,
+    "true_peak_max_dbtp": -1.0,
+    "narration_lufs_range": [
+      -16.0,
+      -13.0
+    ],
+    "music_ducking_db": -14.0
+  },
+  "artwork_and_engine": {
+    "vector_format": "SVG",
+    "raster_format": "PNG",
+    "raster_alpha_required": true,
+    "scene_data_format": "JSON",
+    "renderer": "PixiJS",
+    "renderer_version": "^8.0.0",
+    "animation_library": "GSAP",
+    "animation_version": "^3.12.0",
+    "encoder": "FFmpeg",
+    "subtitle_format": "SRT",
+    "subtitle_max_chars_per_line": 42,
+    "subtitle_max_lines": 2
+  },
+  "palette_defaults": {
+    "paper_cream": "#F4EFE6",
+    "charcoal_ink": "#1C1B18",
+    "slate_shadow": "#2E323B",
+    "muted_ochre": "#D49A42",
+    "burnt_vermilion": "#C84B31",
+    "sage_olive": "#6B7F6E",
+    "dusty_cobalt": "#3D5A80",
+    "highlight_gold": "#E9B44C"
+  },
+  "pipeline_order": [
+    {
+      "id": "01",
+      "name": "researcher",
+      "output": "research.json",
+      "phase": 1,
+      "priority": "Critical"
+    },
+    {
+      "id": "02",
+      "name": "story-architect",
+      "output": "story_outline.json",
+      "phase": 1,
+      "priority": "Critical"
+    },
+    {
+      "id": "03",
+      "name": "sarcastic-writer",
+      "output": "script.md",
+      "phase": 1,
+      "priority": "Critical"
+    },
+    {
+      "id": "04",
+      "name": "narration-director",
+      "output": "voice_direction.json",
+      "phase": 1,
+      "priority": "Critical"
+    },
+    {
+      "id": "05",
+      "name": "art-director",
+      "output": "art_bible.json",
+      "phase": 2,
+      "priority": "Critical"
+    },
+    {
+      "id": "06",
+      "name": "asset-designer",
+      "output": "asset_manifest.json",
+      "phase": 2,
+      "priority": "Critical"
+    },
+    {
+      "id": "07",
+      "name": "storyboard-artist",
+      "output": "storyboard.json",
+      "phase": 2,
+      "priority": "Critical"
+    },
+    {
+      "id": "08",
+      "name": "animation-director",
+      "output": "animation_plan.json",
+      "phase": 3,
+      "priority": "Critical"
+    },
+    {
+      "id": "09",
+      "name": "creative-coder",
+      "output": "scene_bundle.json",
+      "phase": 3,
+      "priority": "Critical"
+    },
+    {
+      "id": "10",
+      "name": "sound-designer",
+      "output": "audio_manifest.json",
+      "phase": 4,
+      "priority": "High"
+    },
+    {
+      "id": "11",
+      "name": "video-compositor",
+      "output": "video_manifest.json",
+      "phase": 4,
+      "priority": "High"
+    },
+    {
+      "id": "12",
+      "name": "quality-controller",
+      "output": "qa_report.json",
+      "phase": 5,
+      "priority": "High"
+    }
+  ]
+}

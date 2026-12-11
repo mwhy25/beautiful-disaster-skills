@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "VideoManifest",
+  "type": "object",
+  "required": [
+    "metadata",
+    "outputs",
+    "encoding_settings",
+    "sync_verification",
+    "render_log_path",
+    "quality_gate"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object"
+    },
+    "outputs": {
+      "type": "object"
+    },
+    "encoding_settings": {
+      "type": "object"
+    },
+    "sync_verification": {
+      "type": "object"
+    },
+    "render_log_path": {
+      "type": "string"
+    },
+    "quality_gate": {
+      "type": "object",
+      "required": [
+        "passed",
+        "black_frames_detected",
+        "notes"
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "VoiceDirection",
+  "type": "object",
+  "required": [
+    "metadata",
+    "voice_profile",
+    "total_estimated_duration_sec",
+    "segments",
+    "pronunciation_guide",
+    "quality_gate"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object"
+    },
+    "voice_profile": {
+      "type": "object"
+    },
+    "total_estimated_duration_sec": {
+      "type": "number",
+      "minimum": 60,
+      "maximum": 120
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "cue_id",
+          "scene_id",
+          "text",
+          "emotion",
+          "pace_wpm",
+          "start_sec",
+          "end_sec",
+          "pause_after_sec",
+          "emphasis_words"
+        ]
+      }
+    },
+    "pronunciation_guide": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "quality_gate": {
+      "type": "object",
+      "required": [
+        "passed",
+        "notes"
+      ]
+    }
+  }
+}

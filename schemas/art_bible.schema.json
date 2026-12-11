@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ArtBible",
+  "type": "object",
+  "required": [
+    "metadata",
+    "art_direction_summary",
+    "palette",
+    "characters",
+    "environments",
+    "typography",
+    "lighting_and_texture",
+    "quality_gate"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object"
+    },
+    "art_direction_summary": {
+      "type": "string"
+    },
+    "palette": {
+      "type": "object"
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "environments": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "typography": {
+      "type": "object"
+    },
+    "lighting_and_texture": {
+      "type": "object"
+    },
+    "quality_gate": {
+      "type": "object",
+      "required": [
+        "passed",
+        "notes"
+      ]
+    }
+  }
+}

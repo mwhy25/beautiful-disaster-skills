@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "StoryOutline",
+  "type": "object",
+  "required": [
+    "metadata",
+    "target_duration_sec",
+    "story_premise",
+    "central_narrative_question",
+    "stakes",
+    "acts",
+    "beats",
+    "twist_or_revelation",
+    "final_punchline_concept",
+    "quality_gate"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object"
+    },
+    "target_duration_sec": {
+      "type": "number",
+      "minimum": 60,
+      "maximum": 120
+    },
+    "story_premise": {
+      "type": "string"
+    },
+    "central_narrative_question": {
+      "type": "string"
+    },
+    "stakes": {
+      "type": "string"
+    },
+    "acts": {
+      "type": "object",
+      "required": [
+        "beginning",
+        "middle",
+        "ending"
+      ]
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "beat_id",
+          "title",
+          "purpose",
+          "summary",
+          "estimated_duration_sec",
+          "fact_ids"
+        ]
+      }
+    },
+    "twist_or_revelation": {
+      "type": "string"
+    },
+    "final_punchline_concept": {
+      "type": "string"
+    },
+    "quality_gate": {
+      "type": "object",
+      "required": [
+        "passed",
+        "coherent_without_jokes",
+        "notes"
+      ]
+    }
+  }
+}

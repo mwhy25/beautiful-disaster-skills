@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "QAReport",
+  "type": "object",
+  "required": [
+    "metadata",
+    "status",
+    "checklist_score",
+    "checklist",
+    "factual_verification",
+    "defects",
+    "delivery_manifest",
+    "quality_gate"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "APPROVED",
+        "REJECTED"
+      ]
+    },
+    "checklist_score": {
+      "type": "string"
+    },
+    "checklist": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20
+    },
+    "factual_verification": {
+      "type": "object"
+    },
+    "defects": {
+      "type": "array"
+    },
+    "delivery_manifest": {
+      "type": "object"
+    },
+    "quality_gate": {
+      "type": "object",
+      "required": [
+        "passed",
+        "critical_defects_remaining"
+      ]
+    }
+  }
+}
