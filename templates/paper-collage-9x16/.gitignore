@@ -1,0 +1,11 @@
+node_modules/
+**/stills/
+**/part*.mp4
+**/raw.mp4
+**/parts.txt
+**/r1.log
+**/r2.log
+**/x264*
+**/premix.wav
+**/final_mix.wav
+**/cues.json
