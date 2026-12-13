@@ -25,6 +25,10 @@
 2. **Exaggeration Without Distortion:** Comedic hyperbole must clearly read as rhetorical commentary—never alter dates, numbers, quotes, or causal facts for a joke.
 3. **Rule of Restraint:** Do not put a punchline in every sentence. Let real facts land so the jokes hit harder.
 4. **Callbacks:** Plant an early detail (an absurd regulation, a cheap material, a misguided boast) and pay it off in the final 10 seconds.
+5. **Signature Beats (every episode):**
+   - **"Well, anyway."** appears exactly three times: as the cold open (the very first line, before the hook, delivered deadpan as if the narrator is already tired of the topic), once mid-episode (a sigh that closes the middle act and moves on), and as the very last line (deadpan, full screen in the 9:16 template).
+   - **"Conclusion."** opens the closing summary as its own one-word line (stamped or dropped in), followed by a short recap of what the episode proved and the callback payoff.
+   - These lines count toward the word budget. Keep them verbatim, with this punctuation, so they align and render the same way every episode.
 
 ---
 

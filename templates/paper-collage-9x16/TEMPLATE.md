@@ -54,10 +54,16 @@ example/             a complete episode: episode.js, script.txt, spoken.json, le
 cd templates/paper-collage-9x16 && npm install          # pixi.js, gsap, fonts; Playwright + Chromium must be available
 pip install pocketsphinx rembg opencv-python-headless pillow numpy scipy --break-system-packages
 ```
-FFmpeg is required. Copy the template to the episode workspace first, so the repository stays clean.
+FFmpeg is required. Copy the template to the episode workspace first, so the skill folder stays clean.
+
+## Signature beats
+Every episode opens on **"Well, anyway."**, says it once more mid-episode, and ends on it; **"Conclusion."** opens the closing summary (see `BRAND_BIBLE.md` §2).
+- **Opening and closing "Well, anyway.":** full-screen deadpan scenes. Because the same text appears twice, give each its own tokens and host on the scene: `{ full: 'Well, anyway.', tok: [0, 1], host: 'e_bored' }` and `{ full: 'Well, anyway.', tok: [n - 2, n - 1], host: 'bored' }` (`tok` and `host` override `fullTokens` / `fullHosts`).
+- **Middle "Well, anyway.":** a small sarcastic type-only scene that closes the middle act, with a tired presenter reaction, then an act wipe: `{ lines: [[i, i + 1, { cap: 190 }]], ty: 820, art: null, extra() {} }` plus its scene number in `sarcastic` and `actCuts`.
+- **"Conclusion.":** one word, dropped in with an underline: `{ lines: [[k, k, { cap: 230, anim: 'drop' }]], ty: 900, art: null, extra(t) { /* navy bar grows under it */ } }`, right after an act wipe.
 
 ## Make a new episode
-1. **Start the folder.** Copy `example/` to `episodes/<episode_id>/`. Keep `episode.js` as the pattern, and replace `script.txt`, `tokens.json`, `cast/` and `images/`.
+1. **Start the folder.** Copy `example/` to `episodes/<episode_id>/`. Keep `episode.js` as the pattern, and replace `script.txt`, `tokens.json`, `cast/` and `images/`. Add `headlines.json` (an array of 10–12 short all-caps phrases from the episode): the newsprint plate and the act-wipe sheet print these instead of the example's headlines.
 2. **Script.** Put one line of narration per line in `script.txt`, exactly as it should appear on screen, with performance tags such as `[sarcastic]` removed. Write the tags down separately: they decide which lines are sarcastic.
 3. **Timings.** Run `python3 tools/align.py episodes/<id> voiceover.mp3`.
    - Missing words go in `lexicon.json` as CMU phones, and numbers or abbreviations in `spoken.json` (`"9:47": "nine forty seven"`).
