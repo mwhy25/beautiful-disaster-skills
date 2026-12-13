@@ -58,7 +58,7 @@ Every episode must be inspected by `12-quality-controller` against all **20 crit
 - [ ] **QC-01:** Opening hook is compelling (captures attention within the first 5 seconds).
 - [ ] **QC-02:** Narrative is coherent and complete (clear beginning, escalation, twist/revelation, resolution).
 - [ ] **QC-03:** Facts are verified (100% of claims trace back to `research.json` with zero distortion).
-- [ ] **QC-04:** Sarcasm feels natural, not forced (deadpan channel voice, no motivational fluff, rhythmic pacing).
+- [ ] **QC-04:** Sarcasm feels natural, not forced (deadpan channel voice, no motivational fluff, rhythmic pacing). Signature beats present: "Well, anyway." first, mid and last; "Conclusion." opens the summary.
 - [ ] **QC-05:** Punchline has a clear payoff (resolves or reinterprets the opening premise cleanly).
 
 ### B. Visuals (5 checks)

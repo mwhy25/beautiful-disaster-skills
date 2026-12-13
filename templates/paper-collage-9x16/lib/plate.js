@@ -30,7 +30,7 @@ function paintClouds(c, col, boil = -1) {
     c.putImageData(img, x0, y0);
   }
 }
-const HEAD = ['THE GROUP CHAT GAZETTE', 'ROPE REPORT', 'NOTED WEEKLY', 'URGENT!!', 'REPLY ALL', 'RINGELMANN 1913', 'MEETING ABOUT MEETINGS', 'TWO SOURCES OF TRUTH', 'SOUNDS GOOD', 'QUICK QUESTION', 'MUTED', 'SEEN 9:47 PM'];
+const HEAD = window.HEADLINES || ['THE GROUP CHAT GAZETTE', 'ROPE REPORT', 'NOTED WEEKLY', 'URGENT!!', 'REPLY ALL', 'RINGELMANN 1913', 'MEETING ABOUT MEETINGS', 'TWO SOURCES OF TRUTH', 'SOUNDS GOOD', 'QUICK QUESTION', 'MUTED', 'SEEN 9:47 PM'];
 function newsprint(c, ink, alpha, words, r) {
   const cols = 7, cw = (1080 - MARGIN * 2) / cols, W = () => words[Math.floor(r() * words.length)].replace(/[“”.,?]/g, '').toUpperCase();
   c.textBaseline = 'top';

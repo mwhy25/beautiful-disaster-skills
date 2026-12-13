@@ -28,6 +28,7 @@ async function boot(ep) {
   await page.goto(`http://localhost:${srv.address().port}/`);
   for (const s of ['node_modules/pixi.js/dist/pixi.min.js', 'node_modules/gsap/dist/gsap.min.js']) await page.addScriptTag({ url: '/' + s });
   await page.addScriptTag({ content: 'const TOK = ' + fs.readFileSync(path.join(ep, 'tokens.json'), 'utf8') });
+  const hl = path.join(ep, 'headlines.json'); if (fs.existsSync(hl)) await page.addScriptTag({ content: 'window.HEADLINES = ' + fs.readFileSync(hl, 'utf8') });
   for (const s of LIB) await page.addScriptTag({ url: '/lib/' + s });
   await page.addScriptTag({ content: fs.readFileSync(path.join(ep, 'episode.js'), 'utf8') });
   await page.addScriptTag({ url: '/lib/core.js' });

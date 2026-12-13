@@ -290,7 +290,7 @@ function wipeArt() {   // a big torn sheet: red backing strip leading, cream new
   c.save(); c.clip();
   grain(c, w + 240, h, 5, .14);
   c.fillStyle = 'rgba(24,40,80,.16)'; for (let y = 0; y < h; y += 12) for (let x = (y / 12 % 2) * 6; x < w; x += 12) c.fillRect(x, y, 2.4, 2.4);
-  c.globalAlpha = .16; c.font = '110px Anton'; { const W = ['NOTED.', 'URGENT', 'RE: THE CHAT', '1913', 'QUICK QUESTION', 'SOUNDS GOOD', 'MUTED']; let i = 0;
+  c.globalAlpha = .16; c.font = '110px Anton'; { const W = window.HEADLINES || ['NOTED.', 'URGENT', 'RE: THE CHAT', '1913', 'QUICK QUESTION', 'SOUNDS GOOD', 'MUTED']; let i = 0;
     for (let row = 0, y = 150; y < h; row++, y += 360) for (let x = 120 + (row % 2) * 280; x < w - 200; i++) { const s = W[i % W.length], tw = c.measureText(s).width; if (x + tw > w - 80) break; word(c, s, x, y, 110, P.navy, 'Anton', 'left'); x += tw + 220; } }
   c.globalAlpha = 1;
   c.restore();
