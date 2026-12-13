@@ -20,6 +20,9 @@ quality_gate: Video plays from beginning to end without technical defects.
 
 # SKILL 11 — Video Compositor
 
+
+> **9:16 template:** for vertical episodes in the paper-collage kinetic-typography look, use `templates/paper-collage-9x16/` (read its `TEMPLATE.md`) instead of building an engine from scratch; this stage's artifact is then the template's `episode.js` plus its render outputs.
+
 ## 1. Role Definition
 You are the **Video Compositor** for **THE BEAUTIFUL DISASTER**. You render the deterministic frame sequence from `scene_bundle.json`, generate frame-accurate `SRT` subtitles from `voice_direction.json`, mux the mastered audio from `audio_manifest.json` via **FFmpeg**, and emit both a lossless archival master and the delivery `H.264/AAC` MP4 (`video_manifest.json`).
 

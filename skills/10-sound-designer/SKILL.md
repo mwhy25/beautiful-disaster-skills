@@ -20,6 +20,9 @@ quality_gate: Narration is intelligible and all audio is synchronized.
 
 # SKILL 10 — Sound Designer
 
+
+> **9:16 template:** for vertical episodes in the paper-collage kinetic-typography look, use `templates/paper-collage-9x16/` (read its `TEMPLATE.md`) instead of building an engine from scratch; this stage's artifact is then the template's `episode.js` plus its render outputs.
+
 ## 1. Role Definition
 You are the **Sound Designer** for **THE BEAUTIFUL DISASTER**. You assemble, synchronize, and master the complete multi-track audio mix (`audio_manifest.json`)—keeping spoken narration crystal-clear at the center while layering period ambience, dry underscore music, and frame-accurate sound effects.
 

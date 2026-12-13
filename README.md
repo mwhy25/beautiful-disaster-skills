@@ -40,6 +40,9 @@ beautiful-disaster-skills/
 │   ├── video_manifest.schema.json
 │   └── qa_report.schema.json
 │
+├── templates/
+│   └── paper-collage-9x16/       # Working 9:16 engine + tools + example episode (see its TEMPLATE.md)
+│
 └── skills/
     ├── 01-researcher/SKILL.md
     ├── 02-story-architect/SKILL.md
@@ -80,4 +83,19 @@ beautiful-disaster-skills/
 
 1. **Single-Orchestrator Mode:** Feed `MASTER.md`, `BRAND_BIBLE.md`, `PRODUCTION_RULES.md`, `TECHNICAL_SPEC.md`, and `config/production.config.json` into a coordinator agent. Load one `skills/<NN>-<role>/SKILL.md` at a time, validate its output against `schemas/`, verify its quality gate, and advance.
 2. **Multi-Agent Mode:** Assign each `SKILL.md` to a specialized worker agent. Each worker operates strictly from its declared input artifacts and shared governance files without relying on undocumented upstream chat history.
-3. **Phased Rollout:** Implement and test in 5 sequential phases (Editorial → Visual Development → Animation Engine → Post-Production → QA Automation) before automating full end-to-end episode runs.
+3. **Template Mode (9:16):** For vertical episodes, run stages 01–04 as usual, then build stages 09–11 with `templates/paper-collage-9x16/` — see the section below.
+4. **Phased Rollout:** Implement and test in 5 sequential phases (Editorial → Visual Development → Animation Engine → Post-Production → QA Automation) before automating full end-to-end episode runs.
+
+---
+
+## Template: Paper Collage 9:16 (Kinetic Typography)
+
+`templates/paper-collage-9x16/` is a complete, working engine for **vertical (1080×1920 @ 30 FPS)** episodes, with an example episode ("The work group chat", the Ringelmann effect, 86 s) that renders as shipped.
+
+- **Look:** woodcut red / navy / cream print; word-by-word kinetic typography timed to the narration; Vox-style paper-cut explainer art on one collage the camera glides across; paper entrances (origami unfold, stop-motion pop, torn peel, slap, masking tape); a torn-sheet wipe at act changes; full-screen deadpan lines; presenter reactions cut from a character / emotion sheet.
+- **Engine:** PixiJS 8 + GSAP, deterministic `frame(t)`, rendered headless with Playwright and piped to FFmpeg (`render.js`, `lib/`).
+- **Episode data:** one file, `episode.js` — scenes (one per narration line), sarcastic lines, sequences, panels, host reactions, act changes, sound cues.
+- **Tools:** forced alignment for word timings (`tools/align.py`), character cutouts (`tools/cut_character.py`), synthesized SFX + music + voice mix at −14 LUFS (`tools/audio.py`), flash / eye-strain check (`tools/flashcheck.py`), contact sheets (`tools/sheet.py`), one-command build (`tools/build.sh`).
+
+Start with [`templates/paper-collage-9x16/TEMPLATE.md`](templates/paper-collage-9x16/TEMPLATE.md). The voiceover is not included; supply your own MP3.
+
