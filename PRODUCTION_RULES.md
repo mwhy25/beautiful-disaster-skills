@@ -58,7 +58,7 @@ Every episode must be inspected by `12-quality-controller` against all **20 crit
 - [ ] **QC-01:** Opening hook is compelling (captures attention within the first 5 seconds).
 - [ ] **QC-02:** Narrative is coherent and complete (clear beginning, escalation, twist/revelation, resolution).
 - [ ] **QC-03:** Facts are verified (100% of claims trace back to `research.json` with zero distortion).
-- [ ] **QC-04:** Sarcasm feels natural, not forced (deadpan channel voice, no motivational fluff, rhythmic pacing).
+- [ ] **QC-04:** Sarcasm feels natural, not forced (excited, mock-celebratory channel voice with deadpan punchlines, no motivational fluff, rhythmic pacing). Signature beats present: "Well, anyway." first, mid and last; "Conclusion." opens the summary.
 - [ ] **QC-05:** Punchline has a clear payoff (resolves or reinterprets the opening premise cleanly).
 
 ### B. Visuals (5 checks)
@@ -80,4 +80,4 @@ Every episode must be inspected by `12-quality-controller` against all **20 crit
 - [ ] **QC-17:** Music does not overpower dialogue (proper ducking under voiceover; clean frequency separation).
 - [ ] **QC-18:** Sound effects are synchronized (SFX peaks align within `±1 frame` / `±33ms` of visual events).
 - [ ] **QC-19:** Subtitles match narration (100% verbatim match to spoken words, properly segmented & timed).
-- [ ] **QC-20:** Final video plays correctly (1920×1080, 30 FPS, H.264/AAC, 60–120s duration, zero corruption).
+- [ ] **QC-20:** Final video plays correctly (1080×1920 for 9:16 or 1920×1080 for 16:9, 30 FPS, H.264/AAC, 60–120s duration, zero corruption), and the user approved a sample frame and a 10-second preview before the full render.

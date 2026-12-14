@@ -27,7 +27,7 @@ const hostW = (name, t, at, x, y, wpx, o = {}) => CHAR_IMG[name] && host(name, t
 const SCN = EP.scenes, SARCN = new Set(EP.sarcastic || []), SEQS = EP.sequences || SCN.map((_, i) => [i]);
 SCN.forEach((sc, n) => {
   sc.n = n; sc.mood = SARCN.has(n) ? 'sarc' : 'ex';
-  if (sc.full) [sc.i0, sc.i1] = EP.fullTokens[sc.full]; else { sc.i0 = sc.lines[0][0]; sc.i1 = sc.lines[sc.lines.length - 1][1]; }
+  if (sc.full) [sc.i0, sc.i1] = sc.tok || EP.fullTokens[sc.full]; else { sc.i0 = sc.lines[0][0]; sc.i1 = sc.lines[sc.lines.length - 1][1]; }
 });
 SCN.forEach((sc, n) => {   // a scene runs from a switch just before its first word to the next switch
   const nx = SCN[n + 1];
@@ -136,7 +136,7 @@ function frame(t) {
   });
   if (sc.full) {
     const fa = next ? 1 - smooth((t - (sc.T - .2)) / .2) : 1;
-    fadeGroup(fa, () => { layer(1, () => fullScene(t, sc)); const hn = (EP.fullHosts || {})[sc.full]; if (hn) layer(1.2, () => hostW(hn, t, TK[sc.i0][1] + .15, 540, 1350, 470, { r: sc.n % 2 ? .04 : -.04 })); });
+    fadeGroup(fa, () => { layer(1, () => fullScene(t, sc)); const hn = (sc.host || (EP.fullHosts || {})[sc.full]); if (hn) layer(1.2, () => hostW(hn, t, TK[sc.i0][1] + .15, 540, 1350, 470, { r: sc.n % 2 ? .04 : -.04 })); });
   }
   WIPE_AT.forEach(a => wipe(t, a));
   sprite(tex('wear', wearArt), 0, 0, { ax: 0, ay: 0, a: .7 });
@@ -148,7 +148,7 @@ function frame(t) {
 function sfxCues() {
   const c = [];
   SCN.forEach(sc => {
-    if (sc.full) { if ((EP.fullHosts || {})[sc.full]) c.push([TK[sc.i0][1] + .15, 'host_pop']); return; }
+    if (sc.full) { if ((sc.host || (EP.fullHosts || {})[sc.full])) c.push([TK[sc.i0][1] + .15, 'host_pop']); return; }
     if (sc.host) c.push([sc.hostAt, 'host_pop']);
     (sc.lines || []).forEach(([a, b, o = {}]) => { for (let i = a; i <= b; i++) c.push([TK[i][1] - .02, (o.box || []).includes(i) ? 'stamp' : sc.mood === 'sarc' ? 'click' : 'tap']); });
     if (panning(sc.n)) c.push([sc.T - PANIN + .05, 'whoosh']);

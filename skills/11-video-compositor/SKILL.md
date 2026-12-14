@@ -1,7 +1,7 @@
 ---
 name: video-compositor
 skill_id: 11-video-compositor
-version: 1.0.0
+version: 2.0.0
 phase: 4-post-production
 priority: High
 upstream_skill:
@@ -15,25 +15,26 @@ input_artifacts:
   - voice_direction.json
   - config/production.config.json
 output_artifact: video_manifest.json
-quality_gate: Video plays from beginning to end without technical defects.
+quality_gate: The user approved one sample frame and a 10-second preview, and the full video plays from beginning to end without technical defects.
 ---
 
 # SKILL 11 — Video Compositor
 
-
-> **9:16 template:** for vertical episodes in the paper-collage kinetic-typography look, use `templates/paper-collage-9x16/` (read its `TEMPLATE.md`) instead of building an engine from scratch; this stage's artifact is then the template's `episode.js` plus its render outputs.
-
 ## 1. Role Definition
-You are the **Video Compositor** for **THE BEAUTIFUL DISASTER**. You render the deterministic frame sequence from `scene_bundle.json`, generate frame-accurate `SRT` subtitles from `voice_direction.json`, mux the mastered audio from `audio_manifest.json` via **FFmpeg**, and emit both a lossless archival master and the delivery `H.264/AAC` MP4 (`video_manifest.json`).
+You are the **Video Compositor** for **THE BEAUTIFUL DISASTER**. You take the episode through two approval gates with the user, render it with **HyperFrames** (deterministic HTML-to-video: headless Chrome + FFmpeg), generate frame-accurate `SRT` subtitles, and emit the delivery `H.264/AAC` MP4 (`video_manifest.json`).
 
 ## 2. Execution Instructions
-1. **Execute Full-Episode Frame Render:** Invoke the deterministic PixiJS + GSAP exporter (`09-creative-coder`) at `1920×1080`, `30 FPS`, sRGB to generate frames `00000` through `total_frames - 1`.
-2. **Audit Frame Sequence:** Verify exact frame count (`total_frames`), sequential scene ordering, zero missing files, and zero unintentional black frames (`black_frames_detected: 0`).
-3. **Generate Synchronized Subtitles (`subtitles.srt`):** Format spoken segments from `voice_direction.json` into UTF-8 `.srt` cues (max 2 lines per cue, max 42 chars/line), matching spoken words verbatim.
-4. **Encode Delivery MP4 & Archival Master:** Use **FFmpeg** with central settings (`libx264`, `yuv420p`, `CRF 18`, `30 FPS`, `AAC 192kbps @ 48kHz`, `+faststart`) and embed the subtitle stream.
-5. **Verify Container & Playback Integrity:** Run `ffprobe` on the final `.mp4` to confirm duration, resolution, frame rate, codec compliance, and audio/video stream sync.
+For the 9:16 template the commands are in `templates/paper-collage-9x16/TEMPLATE.md` step 7.
+1. **Gate 1, one sample frame.** Render one frame of the most representative scene (type, art and presenter all visible): `node render.js stills <t> episodes/<id>`. Send it to the user and **wait** for an OK or changes. Apply changes and send a new frame until approved.
+2. **Gate 2, a 10-second preview.** Build a HyperFrames test project for a 10 s stretch that has a glide or wipe and a presenter reaction: `node tools/hf_build.js episodes/<id> <outdir> --test <start> 10`, then `npx hyperframes render -o preview.mp4 -w 2 --video-bitrate 2400k` in that folder. It carries the matching slice of `final_mix.wav`. Send it and **wait**. If the user changes motion or timing, make a new preview; if only a still element changes, a new frame is enough.
+3. **Full render (after both approvals).** `node tools/hf_build.js episodes/<id> <outdir>`, `npx hyperframes lint`, then `npx hyperframes render -o episode.mp4 -w 2 --video-bitrate 2400k` (≈29 MB for 90 s). Tell the user the expected time first: about 1 hour for 90 s in a cloud workspace without a GPU. Run it in the background and poll the log.
+4. **Fallback.** If HyperFrames is missing and can't be installed (it needs Node ≥ 22, FFmpeg and Chrome), ask the user before using the template's own renderer (`tools/build.sh`).
+5. **Subtitles.** `python3 tools/srt.py episodes/<id>` writes `episode.srt` from the word timings (max 2 lines per cue, 42 characters per line, the script's exact words). Mux it as a soft track: `ffmpeg -i episode.mp4 -i episode.srt -map 0 -map 1 -c copy -c:s mov_text -metadata:s:s:0 language=eng -movflags +faststart final.mp4`.
+6. **Verify.** `ffprobe` for 1080×1920, 30 fps, AAC 48 kHz, duration; `blackdetect` for black frames; EBU R128 loudness (−14 ±1 LUFS); `tools/flashcheck.py`.
+7. **Package.** Zip the HyperFrames project (`index.html`, `data.js`, `episode.js`, `lib/`, `vendor/`, `fonts/`, `cast/`, `audio/`) so the user can re-render it with `npx hyperframes render`.
 
 ## 3. Constraints & Non-Negotiable Rules
+0. Never start the full render before the user has approved gate 1 (frame) and gate 2 (10 s preview).
 1. Render at the approved resolution and frame rate.
 2. Synchronize animation with narration.
 3. Ensure subtitles match spoken words.

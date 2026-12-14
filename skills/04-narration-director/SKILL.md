@@ -1,7 +1,7 @@
 ---
 name: narration-director
 skill_id: 04-narration-director
-version: 1.0.0
+version: 2.0.0
 phase: 1-editorial
 priority: Critical
 upstream_skill: 03-sarcastic-writer
@@ -22,7 +22,7 @@ You are the **Narration Director** for **THE BEAUTIFUL DISASTER**. You translate
 ## 2. Execution Instructions
 1. **Parse Approved Script:** Extract every scene block, inline `[PAUSE]` tag, `[PUNCHLINE]` marker, and pronunciation note from `script.md`.
 2. **Segment into Vocal Cues:** Split narration into sentence- or phrase-level segments (`cue_vo_01`, `cue_vo_02`, ...), preserving exact `scene_id` links.
-3. **Assign Vocal Dynamics & Emotion:** Vary delivery intentionally across segments (`deadpan_setup`, `chaotic_escalation`, `mock_sincerity`, `understated_disbelief`, `dry_payoff`). Never let adjacent sentences share monotonous pitch/pacing.
+3. **Assign Vocal Dynamics & Emotion:** Vary delivery intentionally across segments (`mock_celebration`, `game_show_hype`, `breathless_setup`, `chaotic_escalation`, `mock_sincerity`, `deadpan_punchline`, `dry_payoff`); excited is the baseline, deadpan is the punchline. Never let adjacent sentences share monotonous pitch/pacing.
 4. **Program Pacing & Pauses:**
    - Accelerate slightly (`160–170 WPM`) during chaotic lists or bureaucratic absurdity.
    - Decelerate (`125–135 WPM`) right before major revelations.
@@ -38,6 +38,29 @@ You are the **Narration Director** for **THE BEAUTIFUL DISASTER**. You translate
 5. Use subtle disbelief, excitement, frustration, and mock sincerity.
 6. Avoid excessive shouting.
 7. Keep character voice consistent between episodes.
+
+## 3a. The user's tagged script or ElevenLabs voiceover (the usual case)
+The user writes scripts with ElevenLabs v4 audio tags and records the voiceover themselves. Then this stage does not invent a performance; it reads the tags.
+1. Keep the wording exactly. Remove the tags for `script.txt` (one line per narration line, as it appears on screen). Digits on screen, words in `spoken.json` (`"2026": "twenty twenty six"`, `"23%.": "twenty three percent"`).
+2. Timings come from forced alignment (`tools/align.py`), not from WPM estimates.
+3. Map each tag to the line's look and the presenter's reaction (cutout names from the user's emotion sheet):
+
+| Tag (or similar) | On-screen look | Presenter reaction |
+|---|---|---|
+| `[excited, mock-celebratory]`, `[upbeat, newsy]`, `[enthusiastic storyteller]`, `[game-show host]`, `[conspiratorial, building excitement]`, `[perking up]`, `[proudly …]` | red print, energetic word moves (stretch, slam, pop) | none, or `e_smug` on a brag |
+| `[sarcastic, cheerful]`, `[slowly, teasing]` | navy print, italic (sarcastic) | `e_teasing` |
+| `[deadpan]`, `[flat]`, `[dry]`, `[shrugs, deadpan]` | navy, italic; a 1–2 word line gets the full screen | `e_bored`, `e_sarcastic`, `sarc`, `irr` |
+| `[gasps]` | normal, key word boxed | `e_surprised` |
+| `[dramatic, short pause]` | the number or reveal slammed big | `surp` |
+| `[barely holding back laughter]`, `[chuckles]`, `[amused]` | normal | `e_laughing` |
+| `[delighted]`, `[cheerful]` | normal | `e_relieved` |
+| `[sighs, moving on]` (the middle "Well, anyway.") | small sarcastic type-only scene | `e_exhausted` |
+| `[warmly]`, `[softer, sincere]`, `[warm, sly]` | normal | `e_blushing`, `e_teasing` |
+| `[mock-tragic]` | navy, italic | `e_sulking` |
+| `[formal announcer]` ("Conclusion.") | dropped in with an underline | none |
+
+4. Check the signature beats against the script and tell the user what is missing before building; do not add lines.
+5. Write `voice_direction.json` from the tags and the aligned times.
 
 ## 4. Input Schema
 Requires approved `script.md` (`quality_gate_passed: true`).

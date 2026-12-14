@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This document defines how the **Master Orchestrator** coordinates all 12 skills in **THE BEAUTIFUL DISASTER** production system to transform a raw topic prompt into a verified, broadcast-ready 60–120 second MP4 episode.
+This document defines how the **Master Orchestrator** coordinates all 13 skills in **THE BEAUTIFUL DISASTER** production system to transform a raw topic prompt into a verified, broadcast-ready 60–120 second MP4 episode.
 
 Every episode execution must load and enforce:
 1. `BRAND_BIBLE.md` (creative voice & visual consistency)
@@ -21,7 +21,9 @@ Every episode execution must load and enforce:
 6. **Keep Approved Brand Identity Consistent:** Prevent mid-pipeline drift in narrator persona, color palette, typography, or animation style.
 7. **Generate the Production Package:** Ensure all intermediate manifests, source code bundles, SVG/PNG assets, audio stems, SRT subtitles, and master MP4 are archived cleanly.
 8. **Submit Final Video to QA:** Pass the complete production package to `12-quality-controller` for inspection against the 20-item Universal Episode QA Checklist.
-9. **Enforce Release Gate:** Mark an episode `APPROVED_FOR_PUBLISH` **only** after `qa_report.json` records `status: "APPROVED"` with zero unresolved critical defects.
+9. **Enforce Release Gate:** Mark an episode `APPROVED_FOR_PUBLISH` **only** after `qa_report.json` records `status: "APPROVED"` (or `"APPROVED_WITH_NOTES"` when the only notes are unchecked facts in a user-supplied script) with zero unresolved critical defects.
+10. **Enforce the Approval Gates:** Before the full render, get the user's approval on one sample frame, then on a 10-second preview video. Wait at each gate.
+11. **Publish:** Run `13-publisher` for the caption, thumbnail and delivery to the user's folder.
 
 ---
 
@@ -68,10 +70,17 @@ Every episode execution must load and enforce:
              12-quality-controller ──► qa_report.json
                        │
                        ▼
+               13-publisher ─────────► publish_pack/ (caption, thumbnail, SRT, delivery)
+                       │
+                       ▼
                [PUBLISH / REVISE]
 ```
 
 > **Note on Parallelization:** Once `story_outline.json` is approved, Track A (`03-sarcastic-writer` → `04-narration-director`) and Track B (`05-art-director` → `06-asset-designer`) may execute concurrently before converging at `07-storyboard-artist`.
+
+> **Approval gates inside stage 11:** `09/10 done` → **Gate 1: one sample frame, user approves** → **Gate 2: 10-second HyperFrames preview, user approves** → full render. The orchestrator stops and waits at each gate; it never renders ahead of an approval.
+
+> **User-supplied script or voiceover:** stages 01–04 shrink to "read the user's script" (wording final, audio tags = voice direction, research only if the user wants it). Missing signature beats are reported, not added.
 
 ---
 

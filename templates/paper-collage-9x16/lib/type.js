@@ -4,16 +4,20 @@ const ANTON = 'Anton', MONO = 'PlayfairItalic';
 let ti = 0;
 // ---------- beats ----------  lines are '|' separated; tokens are consumed in order
 const B = [];
+let BEAT_OFF = false;   // set when the tokens belong to another episode: the legacy example beats below are skipped
 function beat(lines, o) {
+  if (BEAT_OFF) return; const ti0 = ti;
+  try {
   const ls = lines.split('|').map(l => l.trim().split(' ').map(w => { const k = TOK[ti++]; if (!k || k[0] !== w) throw new Error('token mismatch ' + w + ' vs ' + (k && k[0])); return { w, s: k[1], e: k[2] }; }));
   B.push({ ls, at: ls[0][0].s, ...o });
+  } catch (e) { BEAT_OFF = true; ti = ti0; }
 }
 const X = (bg, o = {}) => ({ bg, ...o });                          // excited
 const S = (o = {}) => ({ sarc: true, ...o });                          // sarcastic
 const cream = o => X('cream', o), ochre = o => X('red', o), red = o => X('red', o), cobalt = o => X('red', o), night = o => X('navy', o);
 
 beat('Over a|century ago,|a French agricultural|engineer named', cream({ art: 'ring' }));
-B[0].ls.push(...['Max', 'Ringelmann'].map(w => { const k = TOK[ti++]; return [{ w, s: k[1], e: k[2], acc: true }]; }));
+if (B[0] && !BEAT_OFF) B[0].ls.push(...['Max', 'Ringelmann'].map(w => { const k = TOK[ti++]; return [{ w, s: k[1], e: k[2], acc: true }]; }));
 beat('wanted to measure|how hard|people pull|on a rope.', ochre({ art: 'pull', acc: { 'rope.': 1, pull: 1 } }));
 beat('Thrilling|stuff.', S());
 beat('He tested|them alone.', cream({ art: 'alone', acc: { 'alone.': 1 } }));
@@ -53,9 +57,9 @@ beat('The work|group chat is|chaotic.|Noisy.|Poorly|organized.', cream({ art: 'm
 beat('And somehow|indispensable.', ochre({ art: 'hold', acc: { 'indispensable.': 1 } }));
 beat('Like a|team.', S());
 beat('But with|more|“noted.”', ochre({ art: 'finale', acc: { '“noted.”': 1 } }));
-if (ti !== TOK.length) throw new Error('unused tokens ' + (TOK.length - ti));
+if (!BEAT_OFF && ti !== TOK.length) throw new Error('unused tokens ' + (TOK.length - ti));
 B.forEach((b, i) => { b.i = i; b.end = i + 1 < B.length ? B[i + 1].at - .04 : 86.1; });
-B[0].at = 0;
+if (B[0]) B[0].at = 0;
 window.BEATS = B.map(b => ({ i: b.i, at: b.at, end: b.end, sarc: !!b.sarc, art: b.art || '', words: b.ls.flat().map(w => [w.w, w.s]) }));
 
 // ---------- sprites ----------

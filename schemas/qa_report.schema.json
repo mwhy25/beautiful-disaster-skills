@@ -20,6 +20,7 @@
       "type": "string",
       "enum": [
         "APPROVED",
+        "APPROVED_WITH_NOTES",
         "REJECTED"
       ]
     },
@@ -46,6 +47,25 @@
         "passed",
         "critical_defects_remaining"
       ]
+    },
+    "approval_gates": {
+      "type": "object",
+      "description": "User approvals before the full render",
+      "properties": {
+        "sample_frame": {
+          "type": "boolean"
+        },
+        "preview_10s": {
+          "type": "boolean"
+        }
+      }
+    },
+    "not_checked": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Checks that could not be run (audio listening, unchecked facts)"
     }
   }
 }

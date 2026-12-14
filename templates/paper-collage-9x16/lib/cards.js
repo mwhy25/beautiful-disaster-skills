@@ -290,7 +290,7 @@ function wipeArt() {   // a big torn sheet: red backing strip leading, cream new
   c.save(); c.clip();
   grain(c, w + 240, h, 5, .14);
   c.fillStyle = 'rgba(24,40,80,.16)'; for (let y = 0; y < h; y += 12) for (let x = (y / 12 % 2) * 6; x < w; x += 12) c.fillRect(x, y, 2.4, 2.4);
-  c.globalAlpha = .16; c.font = '110px Anton'; { const W = ['NOTED.', 'URGENT', 'RE: THE CHAT', '1913', 'QUICK QUESTION', 'SOUNDS GOOD', 'MUTED']; let i = 0;
+  c.globalAlpha = .16; c.font = '110px Anton'; { const W = window.HEADLINES || ['NOTED.', 'URGENT', 'RE: THE CHAT', '1913', 'QUICK QUESTION', 'SOUNDS GOOD', 'MUTED']; let i = 0;
     for (let row = 0, y = 150; y < h; row++, y += 360) for (let x = 120 + (row % 2) * 280; x < w - 200; i++) { const s = W[i % W.length], tw = c.measureText(s).width; if (x + tw > w - 80) break; word(c, s, x, y, 110, P.navy, 'Anton', 'left'); x += tw + 220; } }
   c.globalAlpha = 1;
   c.restore();
@@ -304,3 +304,109 @@ function wipe(t, at) {   // full-screen torn-paper peel between acts; the cut ha
   push(540, 960, -.1); sprite(tex('wipe', wipeArt), x - 540, 0, { ax: 0, ay: .5 }); popm();
 }
 const WIPES = [18.45, 57.15, 74.7];
+// ---------- EPISODE KIT: reusable explainer cards and helpers (from ep_003 "Nobody Is Watching You") ----------
+// heart(c, x, y, s, col, fill) and shirtPath(c) are canvas helpers for the cards below.
+// CARDS: post() a social post; poll(head, title, sub, mid, lo, hi) a poll clipping with an empty bar (fill it with rect);
+//   paper(journal, title, subtitle, authors, year) a journal clipping; shirt(label, tone, 'note'|'heart') a printed T-shirt;
+//   bars(title, labelA, labelB) a two-bar chart card (draw the bars with barPair); flood() a stadium floodlight;
+//   lamp() a desk lamp; thought(label) a thought bubble.
+// Helpers: LOOK / WAVE poses; popFig(i, x, y, s, t, at, pose, phone) a figure that pops up (optionally on a phone);
+//   cone(x0, y0, x1, y1, w0, w1, a, fill) a beam of printed gold light; barPair(t, x0, y0, vA, vB, kA, kB, labA, labB).
+function heart(c, x, y, s, col, fill) {
+  c.save(); c.translate(x, y); c.scale(s, s); c.beginPath();
+  c.moveTo(0, 12); c.bezierCurveTo(-26, -6, -14, -30, 0, -14); c.bezierCurveTo(14, -30, 26, -6, 0, 12); c.closePath();
+  if (fill) { c.fillStyle = col; c.fill(); } else { c.strokeStyle = col; c.lineWidth = 3; c.stroke(); }
+  c.restore();
+}
+function shirtPath(c) {
+  c.beginPath(); c.moveTo(150, 34); c.quadraticCurveTo(220, 92, 290, 34); c.lineTo(418, 96); c.lineTo(380, 190); c.lineTo(338, 168);
+  c.lineTo(338, 404); c.lineTo(102, 404); c.lineTo(102, 168); c.lineTo(60, 190); c.lineTo(22, 96); c.closePath();
+}
+Object.assign(CARDS, {
+  post: () => bake(620, 440, (c, w, h) => {
+    torn(c, w, h, 14);
+    disc(c, 78, 70, 34, P.navy); disc(c, 78, 62, 12, P.cream); c.beginPath(); c.arc(78, 92, 20, Math.PI, 0); c.fillStyle = P.cream; c.fill();
+    word(c, 'you', 128, 58, 30, P.navy, 'Anton', 'left'); word(c, 'just now', 128, 88, 20, P.navy, 'PlayfairItalic', 'left');
+    greek(c, 44, 124, 530, 2, 21, 16);
+    c.fillStyle = P.red; c.fillRect(44, 170, 532, 186);
+    for (let i = 0; i < 26; i++) stroke(c, [44, 176 + i * 7, 576, 172 + i * 7], 1.1, 'rgba(24,40,80,.35)');
+    disc(c, 470, 230, 34, P.cream); c.beginPath(); c.moveTo(44, 356); c.lineTo(190, 240); c.lineTo(300, 320); c.lineTo(380, 270); c.lineTo(576, 356); c.closePath(); c.fillStyle = P.navy; c.fill();
+    heart(c, 76, 396, 1.1, P.navy, false); word(c, '0', 110, 398, 24, P.navy, 'Inter', 'left');
+    c.strokeStyle = P.navy; c.lineWidth = 3; c.beginPath(); c.roundRect(170, 382, 40, 28, 10); c.stroke(); word(c, '0', 222, 398, 24, P.navy, 'Inter', 'left');
+    tape(c, w / 2, 8, -.04);
+  }),
+  poll: (head = 'POLL', title = 'HEADLINE', sub = '', mid = 'HALF', lo = 'nobody', hi = 'everyone') => bake(880, 520, (c, w, h) => {
+    torn(c, w, h, 33);
+    c.fillStyle = P.navy; c.fillRect(30, 30, w - 60, 62); word(c, head, w / 2, 62, 30, P.cream, 'Anton');
+    c.save(); c.translate(w / 2, 150); c.scale(.86, 1.12); word(c, title, 0, 0, 64, P.navy, 'PlayfairBlack'); c.restore();
+    word(c, sub, w / 2, 214, 28, P.navy, 'PlayfairItalic');
+    c.fillStyle = P.navy; c.fillRect(200, 248, w - 400, 2);
+    c.strokeStyle = P.navy; c.lineWidth = 6; c.strokeRect(50, 330, 780, 80);
+    c.setLineDash([12, 10]); c.lineWidth = 4; c.beginPath(); c.moveTo(440, 300); c.lineTo(440, 440); c.stroke(); c.setLineDash([]);
+    word(c, mid, 440, 466, 30, P.navy, 'Anton'); word(c, lo, 54, 466, 22, P.navy, 'PlayfairItalic', 'left'); word(c, hi, 826, 466, 22, P.navy, 'PlayfairItalic', 'right');
+  }),
+  paper: (journal, l1, l2, authors, year) => bake(820, 520, (c, w, h) => {
+    torn(c, w, h, journal.length);
+    word(c, journal, w / 2, 36, 19, P.navy, 'Inter');
+    c.fillStyle = P.navy; c.fillRect(40, 54, w - 80, 4); c.fillRect(40, 64, w - 80, 1.5);
+    c.save(); c.translate(w / 2, 118); c.scale(.84, 1.12); word(c, l1, 0, 0, 52, P.navy, 'PlayfairBlack'); c.restore();
+    word(c, l2, w / 2, 178, 32, P.navy, 'PlayfairItalic');
+    c.fillRect(280, 206, w - 560, 2);
+    word(c, authors, w / 2, 236, 23, P.navy, 'PlayfairItalic');
+    greek(c, 40, 280, 360, 12, 11); greek(c, 420, 280, 360, 12, 13);
+    c.save(); c.translate(w - 108, 430); c.rotate(-.12); c.strokeStyle = P.red; c.lineWidth = 8; c.strokeRect(-90, -46, 180, 92); word(c, year, 0, 4, 70, P.red, 'Anton'); c.restore();
+  }),
+  shirt: (label, tone, mark) => bake(440, 430, (c, w, h) => {
+    shirtPath(c); c.fillStyle = INK[tone]; c.fill();
+    c.save(); shirtPath(c); c.clip(); grain(c, w, h, label.length + 5, .14); for (let i = 0; i < 50; i++) stroke(c, [0, 40 + i * 8, w, 34 + i * 8], 1.1, tone === 'cream' ? 'rgba(24,40,80,.22)' : 'rgba(244,239,227,.18)'); c.restore();
+    shirtPath(c); c.strokeStyle = P.navy; c.lineWidth = 7; c.lineJoin = 'round'; c.stroke();
+    const ink = ON[tone];
+    c.beginPath(); c.arc(220, 218, 72, 0, 7); c.fillStyle = ink; c.fill();
+    const bg = INK[tone];
+    if (mark === 'note') { disc(c, 200, 248, 20, bg); stroke(c, [218, 248, 218, 176, 252, 190], 9, bg); }
+    else { heart(c, 220, 222, 2.6, bg, true); }
+    word(c, label, 220, 336, label.length > 8 ? 34 : 44, ink, 'Anton');
+  }),
+  bars: (title, a, b) => bake(860, 560, (c, w, h) => {
+    torn(c, w, h, title.length + 3);
+    word(c, title, 40, 52, 46, P.navy, 'Anton', 'left');
+    c.fillStyle = P.navy; c.fillRect(40, 470, w - 80, 5);
+    word(c, a, 250, 506, 30, P.navy, 'PlayfairItalic'); word(c, b, 610, 506, 30, P.navy, 'PlayfairItalic');
+  }),
+  flood: () => bake(560, 760, (c, w, h) => {
+    c.fillStyle = P.navy; c.fillRect(260, 300, 40, 460); c.fillRect(180, 730, 200, 30);
+    c.beginPath(); c.roundRect(20, 20, 520, 300, 22); c.fillStyle = P.navy; c.fill(); c.strokeStyle = P.cream; c.lineWidth = 6; c.stroke();
+    for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) { const x = 90 + k * 127, y = 84 + r * 86; disc(c, x, y, 38, P.cream); c.beginPath(); c.arc(x, y, 38, 0, 7); c.strokeStyle = P.red; c.lineWidth = 6; c.stroke(); disc(c, x - 10, y - 10, 10, '#fff'); }
+  }),
+  lamp: () => bake(380, 400, (c, w, h) => {
+    c.beginPath(); c.ellipse(120, 372, 100, 22, 0, 0, 7); c.fillStyle = P.navy; c.fill();
+    stroke(c, [120, 366, 150, 210], 16, P.navy); stroke(c, [150, 210, 270, 110], 16, P.navy); disc(c, 150, 210, 14, P.red);
+    c.save(); c.translate(270, 110); c.rotate(.7); c.beginPath(); c.moveTo(-40, -30); c.lineTo(40, -30); c.lineTo(80, 70); c.lineTo(-80, 70); c.closePath(); c.fillStyle = P.red; c.fill(); c.strokeStyle = P.navy; c.lineWidth = 7; c.stroke(); c.restore();
+  }),
+  thought: (label) => bake(280, 150, (c, w, h) => {
+    c.beginPath(); c.roundRect(10, 10, w - 20, 100, 44); c.fillStyle = P.cream; c.fill(); c.strokeStyle = P.navy; c.lineWidth = 6; c.stroke();
+    disc(c, 60, 124, 14, P.cream); c.beginPath(); c.arc(60, 124, 14, 0, 7); c.stroke(); disc(c, 40, 142, 7, P.cream); c.beginPath(); c.arc(40, 142, 7, 0, 7); c.stroke();
+    word(c, label, w / 2, 62, label.length > 9 ? 30 : 40, P.navy, 'PlayfairItalic');
+  }),
+});
+
+// ---------- drawing helpers ----------
+const LOOK = { handL: [-30, -540], handR: [40, -560], face: 'flat' };
+const WAVE = { handL: [-150, -300], handR: [230, -760], face: 'grin' };
+function popFig(i, x, y, s, t, at, pose = STAND, phone = false) {   // a figure that pops up from below
+  const u = popUp(t, at); if (!u) return null;
+  pf(typeof i === 'number' ? CAST[i % 8] : i, pose, x, y + u.dy, s, { r: u.r });
+  if (phone) pp('phone', [1], x + 14 * s / .42, y + u.dy - 540 * s, { s: .075 * s / .42, r: -.15 });
+  return u;
+}
+function cone(x0, y0, x1, y1, w0, w1, a = .3, fill = 0xE9B44C) {   // a beam of printed light
+  const ang = Math.atan2(y1 - y0, x1 - x0) + Math.PI / 2, cx = Math.cos(ang), cy = Math.sin(ang);
+  poly([x0 - cx * w0, y0 - cy * w0, x0 + cx * w0, y0 + cy * w0, x1 + cx * w1, y1 + cy * w1, x1 - cx * w1, y1 - cy * w1], { fill, a });
+}
+function barPair(t, x0, y0, vA, vB, kA, kB, labA, labB) {   // two bars standing on the card's baseline
+  [[vA, kA, labA, HEX.navy], [vB, kB, labB, HEX.red]].forEach(([v, k, lab, col], i) => {
+    if (k <= 0) return; const x = x0 + i * 360, hgt = 330 * v * k;
+    rect(x - 70, y0 - hgt, 140, hgt, { fill: col });
+    if (lab && k > .6) text(lab, x, y0 - hgt - 34, { size: 46, font: ANTON, weight: 400, color: col === HEX.red ? HEX.red : HEX.navy });
+  });
+}
