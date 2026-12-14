@@ -1,11 +1,11 @@
 {
   "$schema": "../schemas/production_config.schema.json",
   "system_name": "THE BEAUTIFUL DISASTER",
-  "framework_version": "1.0.0",
+  "framework_version": "2.0.0",
   "video": {
-    "aspect_ratio": "16:9",
-    "width": 1920,
-    "height": 1080,
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
     "fps": 30,
     "duration_min_sec": 60,
     "duration_max_sec": 120,
@@ -16,7 +16,14 @@
     "crf": 18,
     "preset": "slow",
     "color_space": "sRGB",
-    "container": "mp4"
+    "container": "mp4",
+    "alt_landscape": {
+      "aspect_ratio": "16:9",
+      "width": 1920,
+      "height": 1080
+    },
+    "renderer": "hyperframes",
+    "delivery_video_bitrate": "2400k"
   },
   "audio": {
     "codec": "aac",

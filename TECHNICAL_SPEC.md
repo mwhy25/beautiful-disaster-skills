@@ -8,8 +8,8 @@ All 12 skills must read their technical parameters from `config/production.confi
 
 | Setting | Default Value | Enforcement Notes |
 |---|---|---|
-| **Primary format** | `16:9` | Widescreen landscape orientation |
-| **Resolution** | `1920 × 1080` | Full HD (`width: 1920`, `height: 1080`), origin `(0,0)` at top-left |
+| **Primary format** | `9:16` | Vertical for Shorts, Reels, TikTok; `16:9` only when asked |
+| **Resolution** | `1080 × 1920` | (`width: 1080`, `height: 1920`), origin `(0,0)` at top-left; 16:9 is `1920 × 1080` |
 | **Frame rate** | `30 FPS` | Constant frame rate (`CFR`), `1 frame = 33.333 ms` |
 | **Duration** | `60–120 seconds` | `1,800` to `3,600` total frames per episode |
 | **Video codec** | `H.264` | `libx264`, `yuv420p`, `CRF 18`, `-preset slow`, `-movflags +faststart` |
@@ -18,6 +18,7 @@ All 12 skills must read their technical parameters from `config/production.confi
 | **Scene data** | `JSON` | Declarative timeline, transform, camera, and cue graphs |
 | **Renderer** | `PixiJS` | WebGL/Canvas 2D deterministic stage renderer (`v8+`) |
 | **Animation** | `GSAP` | Timeline-driven tweening (`gsap.timeline({ paused: true })`) scrubbed deterministically by frame clock |
+| **Video render** | `HyperFrames` | Deterministic HTML-to-video (headless Chrome + FFmpeg) driving the paused GSAP timeline; `tools/hf_build.js`; delivery at `--video-bitrate 2400k` (~29 MB / 90 s) |
 | **Encoding** | `FFmpeg` | Deterministic image-sequence + audio stem muxing and subtitle burn-in/stream embedding |
 | **Subtitle** | `SRT` | UTF-8 SubRip (`.srt`), max 2 lines per cue, max 42 characters per line |
 | **Working color space** | `sRGB` | Consistent sRGB hex values across SVG, PNG, PixiJS canvas, and FFmpeg output |

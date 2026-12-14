@@ -1,6 +1,6 @@
 # THE BEAUTIFUL DISASTER — Modular AI Production Skills & Pipeline Framework
 
-**THE BEAUTIFUL DISASTER** is an AI-assisted, code-generated 2D storytelling production system engineered to produce **60–120 second (16:9, 1920×1080 @ 30 FPS)** animated explainer essays combining verified historical/scientific research, deadpan sarcastic narration, flat 2D editorial art, hybrid SVG/PNG assets, and deterministic **PixiJS + GSAP + FFmpeg** rendering.
+**THE BEAUTIFUL DISASTER** is an AI-assisted, code-generated 2D storytelling production system engineered to produce **60–120 second (9:16, 1080×1920 @ 30 FPS; 16:9 on request)** animated explainer essays combining verified research, excitedly sarcastic narration (ElevenLabs v4 with audio tags), woodcut paper-collage art, kinetic typography, and deterministic **PixiJS + GSAP** scenes rendered with **HyperFrames** and **FFmpeg**. Every episode passes two approval gates (one sample frame, then a 10-second preview) before the full render, and ends with a publishing pack (caption, thumbnail, subtitles).
 
 ---
 
@@ -40,22 +40,19 @@ beautiful-disaster-skills/
 │   ├── video_manifest.schema.json
 │   └── qa_report.schema.json
 │
-├── templates/
-│   └── paper-collage-9x16/       # Working 9:16 engine + tools + example episode (see its TEMPLATE.md)
-│
 └── skills/
-    ├── 01-researcher/SKILL.md
-    ├── 02-story-architect/SKILL.md
-    ├── 03-sarcastic-writer/SKILL.md
-    ├── 04-narration-director/SKILL.md
-    ├── 05-art-director/SKILL.md
-    ├── 06-asset-designer/SKILL.md
-    ├── 07-storyboard-artist/SKILL.md
-    ├── 08-animation-director/SKILL.md
-    ├── 09-creative-coder/SKILL.md
-    ├── 10-sound-designer/SKILL.md
-    ├── 11-video-compositor/SKILL.md
-    └── 12-quality-controller/SKILL.md
+    ├── 01-researcher.md
+    ├── 02-story-architect.md
+    ├── 03-sarcastic-writer.md
+    ├── 04-narration-director.md
+    ├── 05-art-director.md
+    ├── 06-asset-designer.md
+    ├── 07-storyboard-artist.md
+    ├── 08-animation-director.md
+    ├── 09-creative-coder.md
+    ├── 10-sound-designer.md
+    ├── 11-video-compositor.md
+    └── 12-quality-controller.md
 ```
 
 ---
@@ -81,21 +78,6 @@ beautiful-disaster-skills/
 
 ## How to Use This Framework
 
-1. **Single-Orchestrator Mode:** Feed `MASTER.md`, `BRAND_BIBLE.md`, `PRODUCTION_RULES.md`, `TECHNICAL_SPEC.md`, and `config/production.config.json` into a coordinator agent. Load one `skills/<NN>-<role>/SKILL.md` at a time, validate its output against `schemas/`, verify its quality gate, and advance.
+1. **Single-Orchestrator Mode:** Feed `MASTER.md`, `BRAND_BIBLE.md`, `PRODUCTION_RULES.md`, `TECHNICAL_SPEC.md`, and `config/production.config.json` into a coordinator agent. Load one `skills/<NN>-<role>.md` at a time, validate its output against `schemas/`, verify its quality gate, and advance.
 2. **Multi-Agent Mode:** Assign each `SKILL.md` to a specialized worker agent. Each worker operates strictly from its declared input artifacts and shared governance files without relying on undocumented upstream chat history.
-3. **Template Mode (9:16):** For vertical episodes, run stages 01–04 as usual, then build stages 09–11 with `templates/paper-collage-9x16/` — see the section below.
-4. **Phased Rollout:** Implement and test in 5 sequential phases (Editorial → Visual Development → Animation Engine → Post-Production → QA Automation) before automating full end-to-end episode runs.
-
----
-
-## Template: Paper Collage 9:16 (Kinetic Typography)
-
-`templates/paper-collage-9x16/` is a complete, working engine for **vertical (1080×1920 @ 30 FPS)** episodes, with an example episode ("The work group chat", the Ringelmann effect, 86 s) that renders as shipped.
-
-- **Look:** woodcut red / navy / cream print; word-by-word kinetic typography timed to the narration; Vox-style paper-cut explainer art on one collage the camera glides across; paper entrances (origami unfold, stop-motion pop, torn peel, slap, masking tape); a torn-sheet wipe at act changes; full-screen deadpan lines; presenter reactions cut from a character / emotion sheet.
-- **Engine:** PixiJS 8 + GSAP, deterministic `frame(t)`, rendered headless with Playwright and piped to FFmpeg (`render.js`, `lib/`).
-- **Episode data:** one file, `episode.js` — scenes (one per narration line), sarcastic lines, sequences, panels, host reactions, act changes, sound cues.
-- **Tools:** forced alignment for word timings (`tools/align.py`), character cutouts (`tools/cut_character.py`), synthesized SFX + music + voice mix at −14 LUFS (`tools/audio.py`), flash / eye-strain check (`tools/flashcheck.py`), contact sheets (`tools/sheet.py`), one-command build (`tools/build.sh`).
-
-Start with [`templates/paper-collage-9x16/TEMPLATE.md`](templates/paper-collage-9x16/TEMPLATE.md). The voiceover is not included; supply your own MP3.
-
+3. **Phased Rollout:** Implement and test in 5 sequential phases (Editorial → Visual Development → Animation Engine → Post-Production → QA Automation) before automating full end-to-end episode runs.

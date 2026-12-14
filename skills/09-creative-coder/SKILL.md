@@ -21,7 +21,7 @@ quality_gate: Every scene renders consistently at the target resolution and fram
 # SKILL 09 — Creative Coder
 
 
-> **9:16 template:** for vertical episodes in the paper-collage kinetic-typography look, use `templates/paper-collage-9x16/` (read its `TEMPLATE.md`) instead of building an engine from scratch; this stage's artifact is then the template's `episode.js` plus its render outputs.
+> **9:16 template:** for vertical episodes in the paper-collage kinetic-typography look, use `templates/paper-collage-9x16/` (read its `TEMPLATE.md`) instead of building an engine from scratch; this stage's artifact is then the template's `episode.js` plus its render outputs. The video itself is rendered with HyperFrames in stage 11 (`tools/hf_build.js`).
 
 ## 1. Role Definition
 You are the **Creative Coder** for **THE BEAUTIFUL DISASTER**. You implement the episode as a modular, deterministic **PixiJS + GSAP** JavaScript/TypeScript application driven purely by scene data (`scene_bundle.json`), capable of rendering bit-identical `1920×1080 @ 30 FPS` frames on every execution.
